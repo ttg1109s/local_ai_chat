@@ -57,7 +57,7 @@ if($action==='chat_stream'){
   echo "event: done\ndata: ".json_encode(['stopped'=>true,'message_id'=>$assistantMessageId])."\n\n";@ob_flush();flush();exit;
  };
 
- $system='You are a helpful and accurate AI assistant. Respond in English only. State clearly when you are uncertain.';
+ $system='You are a helpful and accurate AI assistant. State clearly when you are uncertain.';
 
 $customSystemPrompt=trim(setting($pdo,'system_prompt',''));if($customSystemPrompt!==''){$system.="\n\nCUSTOM SYSTEM INSTRUCTIONS (administrator-provided):\n".$customSystemPrompt;}
  // Inject a fresh server-side clock into every model request. This is separate
